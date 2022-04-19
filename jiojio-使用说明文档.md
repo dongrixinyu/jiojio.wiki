@@ -2,6 +2,7 @@
 
 ### 分词-添加正则
 - 添加正则意味着能够处理**邮箱、URL、电话号码、身份证号、ip地址**等方便使用正则抽取，但难以使用模型处理的情况。
+- `jiojio`中，`cws_rule`参数默认为`False`。
 ```
 >>> import jiojio
 >>> jiojio.init(cws_rule=True)
@@ -14,6 +15,7 @@
 
 ### 分词-增加词典
 - 增加词典可以方便模型即时应对一些**模型未见过的新词**，**模型错分的词**等。
+- `jiojio`中默认不加载任何词典。
 ```
 >>> import jiojio
 >>> jiojio.init(user_dict='/path/to/dictionary.txt')
