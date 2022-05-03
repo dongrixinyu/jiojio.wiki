@@ -52,7 +52,9 @@
 # [[]
 ```
 - 词性标注的类型对照表参考 [jiojio/pos/pos_types.yml](https://github.com/dongrixinyu/jiojio/blob/master/jiojio/pos/pos_types.yml)，其中`model_type`指的是模型训练的类型，`rule_type`指的是，当 `pos_rule` 为 True时，采用正则抽取出的词性类型。`delete_type`可忽略不计。
-
+- **注意**：
+    - 由于词性标注模型模型较大，故当初次加载时，代码会自动下载词性标注模型。如感到下载模型网速十分地龟，请提 issue 让我知道。
+    - 若无法连接公网，采用离线方式操作时，则需下载相应的词性标注模型 [default_pos_model.zip](https://github.com/dongrixinyu/jiojio/releases/download/v1.1.4/default_pos_model.zip)，解压至`jiojio/models/default_pos_model`目录下，该目录下应当包含`features.json`、`weights.npz`、`params.json`等文件。
 
 ### 词性标注-添加正则
 
