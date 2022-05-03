@@ -39,3 +39,33 @@
 
 # ['我', '爱', '北京', '天安门', '！']
 ```
+
+
+### 词性标注
+
+- `jiojio`中，`pos`参数控制是否返回词性标注结果，默认为`False`。
+```
+>>> import jiojio
+>>> jiojio.init(pos=True)
+>>> words, tags = jiojio.cut('致我们终将逝去的青春。')
+>>> print([word + '/' + tag for word, tag in zip(words, tags)])
+# [[]
+```
+- 词性标注的类型对照表参考 [jiojio/pos/pos_types.yml](https://github.com/dongrixinyu/jiojio/blob/master/jiojio/pos/pos_types.yml)，其中`model_type`指的是模型训练的类型，`rule_type`指的是，当 `pos_rule` 为 True时，采用正则抽取出的词性类型。`delete_type`可忽略不计。
+
+
+### 词性标注-添加正则
+
+- `jiojio`中，`pos_rule`参数控制是否返回词性标注结果，默认为`False`。
+```
+>>> import jiojio
+>>> jiojio.init(pos=True, pos_rule=True)
+>>> words, tags = jiojio.cut('致我们终将逝去的青春，小说请发送至邮箱womendeqingchun@gamil.com。')
+>>> print([word + '/' + tag for word, tag in zip(words, tags)])
+# [[]]
+```
+- **注意**：当`cws_rule`为 True，而`pos_rule`为 False 时，返回的结果仍然不带有规则类型，如`url`、`email`等。
+- 正则之所以方便处理上述类型，原因在于其具有较为固定的正则表达式，即规律清晰明确。
+- 模型之所以难以处理上述类型，原因在于上述类型基本上字符串长度都大于10，这对于CRF模型抽取前后上下文特征是异常困难的，特征数量将向指数级爆炸增长，且过于稀疏的训练数据会对模型造成结果和特征的模糊性，导致模型预测效果下降。
+
+
