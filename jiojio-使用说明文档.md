@@ -30,10 +30,10 @@
 
 ### 分词-调整 Viterbi 算子
 - 在分词任务中，采用了`BI`标签标注标准。该标准不存在标签转移概率为0的情况。因此在极大程度上，在分词推理过程中，可以不经过 Viterbi算法，不采用转移参数。得到的F1值仅有微弱下降。
-- `jiojio`中默认`with_viterbi`参数为`False`。
+- `jiojio`中默认`cws_with_viterbi`参数为`False`。
 ```
 >>> import jiojio
->>> jiojio.init(with_viterbi=True)
+>>> jiojio.init(cws_with_viterbi=True)
 >>> words = jiojio.cut('我爱北京天安门！')
 >>> print(words)
 
@@ -70,4 +70,14 @@
 - 正则之所以方便处理上述类型，原因在于其具有较为固定的正则表达式，即规律清晰明确。
 - 模型之所以难以处理上述类型，原因在于上述类型基本上字符串长度都大于10，这对于CRF模型抽取前后上下文特征是异常困难的，特征数量将向指数级爆炸增长，且过于稀疏的训练数据会对模型造成结果和特征的模糊性，导致模型预测效果下降。
 
+### 词性标注-调整 Viterbi 算子
+- 在词性标注任务中，以词级别为 token 进行计算，且不强依赖 BIEOS 等类型的标注标准。因此在极大程度上，在推理过程中，可以不经过 Viterbi算法，不采用转移参数。得到的F1值仅有极微弱下降。
+- `jiojio`中默认`pos_with_viterbi`参数为`False`。
+```
+>>> import jiojio
+>>> jiojio.init(pos_with_viterbi=True)
+>>> words = jiojio.cut('我爱北京天安门！')
+>>> print(words)
 
+# ['我', '爱', '北京', '天安门', '！']
+```
