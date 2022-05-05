@@ -14,3 +14,6 @@
 
 #### **问：哪些任务依赖高效的分词？**
 - **答**：很多定制化 NLP 任务依赖高速、优质的分词工具，常见解决方案见[**JioNLP**](https://github.com/dongrixinyu/JioNLP)。
+
+#### **问：jiojio 可以由用户自由训练模型使用吗？**
+- **答**：可以，使用 `jiojio.train` 来完成。不过目前可能存在一些坑，可参考 `jiojio/example` 的例子来进行训练。
