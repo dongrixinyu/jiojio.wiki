@@ -30,7 +30,7 @@
 >>> print(words)
 # ['欧盟', '各', '成员国', '内部', '也, '存在', '着', '种种', '分歧', '。']
 ```
-- 词典格式参考 [**用户自定义词典**](https://github.com/dongrixinyu/jiojio/blob/master/user_dict.txt)
+- 词典格式参考 [**用户自定义词典**](https://github.com/dongrixinyu/jiojio/blob/master/example/cws_user_dict.txt)
 - `jiojio` 中的词典并非非黑即白地匹配文本，并将匹配的文本抽取，而是采用一种柔性的方式进行抽取，它利用了CRF算法迭代计算的特性。
 - 词典中，包括词汇本身，以及其权重两部分，**权重越大，则该词越容易被识别**。其中**权重可以不填写，默认为1**。
 
