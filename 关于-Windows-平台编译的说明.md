@@ -19,5 +19,9 @@ $ mingw32-make.exe
 $ cd jiojio
 $ pip install -e .
 ```
-安装完毕，这样就可以开始在 windows 上做分词啦，速度相当快。
-
+安装完毕，这样就可以开始在 windows 上做分词啦，速度相当快。我测试了一下，代码调用如下：
+```
+import jiojio
+jiojio.init(cws_rule=True)
+```
+如果没有C 编译加速，处理某一批测试文档耗时 19.69秒，如果编译之后处理，耗时 5.69秒。
